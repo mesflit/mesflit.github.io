@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Design Tokens — Obsidian Slate & Ember (Dark) / Warm Paper (Light)
+   Edit values here to adjust the entire portfolio theme consistently.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: hsl(220, 13%, 7%);
+  --bg-ambient: hsla(11, 75%, 52%, 0.055);
+  --surface: hsl(220, 12%, 10.5%);
+  --surface-elevated: hsl(220, 11%, 13%);
+  --surface-hover: hsl(220, 11%, 15%);
+  --surface-glass: hsla(220, 13%, 7%, 0.82);
+
+  /* Borders & Hairlines */
+  --border: hsla(220, 16%, 86%, 0.085);
+  --border-hover: hsla(220, 16%, 86%, 0.17);
+  --inset-highlight: hsla(0, 0%, 100%, 0.045);
+
+  /* Text Hierarchy */
+  --text: hsl(220, 14%, 93%);
+  --text-secondary: hsl(220, 9%, 65%);
+  --text-muted: hsl(220, 8%, 48%);
+
+  /* Accent (Ember — warm, editorial, high contrast) */
+  --accent: hsl(11, 82%, 62%);
+  --accent-hover: hsl(11, 86%, 68%);
+  --accent-soft: hsla(11, 82%, 62%, 0.12);
+  --accent-soft-hover: hsla(11, 82%, 62%, 0.2);
+  --accent-text: hsl(11, 90%, 74%);
+  --on-accent: hsl(0, 0%, 100%);
+
+  /* Semantic Indicators */
+  --live: hsl(152, 58%, 48%);
+  --live-soft: hsla(152, 58%, 48%, 0.12);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px hsla(220, 30%, 2%, 0.35), inset 0 1px 0 var(--inset-highlight);
+  --shadow-md: 0 8px 24px -10px hsla(220, 30%, 2%, 0.55), inset 0 1px 0 var(--inset-highlight);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Compact Layout Scale */
+  --max-width: 840px;
+  --gutter: clamp(1rem, 3.5vw, 1.75rem);
+  --section-gap: clamp(2.25rem, 5vw, 3.25rem);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 220ms var(--ease);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: hsl(36, 22%, 97%);
+  --bg-ambient: hsla(11, 76%, 48%, 0.04);
+  --surface: hsl(0, 0%, 100%);
+  --surface-elevated: hsl(36, 18%, 94%);
+  --surface-hover: hsl(36, 18%, 96%);
+  --surface-glass: hsla(36, 22%, 97%, 0.86);
+
+  --border: hsla(220, 18%, 14%, 0.09);
+  --border-hover: hsla(220, 18%, 14%, 0.19);
+  --inset-highlight: hsla(0, 0%, 100%, 0.8);
+
+  --text: hsl(220, 20%, 12%);
+  --text-secondary: hsl(220, 10%, 38%);
+  --text-muted: hsl(220, 8%, 52%);
+
+  --accent: hsl(11, 76%, 47%);
+  --accent-hover: hsl(11, 80%, 40%);
+  --accent-soft: hsla(11, 76%, 47%, 0.09);
+  --accent-soft-hover: hsla(11, 76%, 47%, 0.16);
+  --accent-text: hsl(11, 76%, 42%);
+  --on-accent: hsl(0, 0%, 100%);
+
+  --live: hsl(152, 62%, 34%);
+  --live-soft: hsla(152, 62%, 34%, 0.1);
+
+  --shadow-sm: 0 1px 2px hsla(220, 20%, 15%, 0.05), 0 1px 1px hsla(220, 20%, 15%, 0.03);
+  --shadow-md: 0 8px 22px -10px hsla(220, 20%, 15%, 0.12), 0 1px 2px hsla(220, 20%, 15%, 0.04);
+}

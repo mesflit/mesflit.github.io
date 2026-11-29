@@ -1,381 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mesflit | Developer & Open Source Creator</title>
-    <!-- Google Fonts & Material Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <style>
-        :root {
-            --md-sys-color-primary: #ff5252;
-            --md-sys-color-on-primary: #ffffff;
-            --md-sys-color-surface: #121212;
-            --md-sys-color-card: #1e1e1e;
-            --md-sys-color-on-surface: #e0e0e0;
-            --md-sys-color-outline: #424242;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mesflit — Linux, Sistem &amp; Açık Kaynak Portfolyo</title>
+  <meta name="description" content="mesflit kişisel portfolyo: Mesale OS, Android oyun portları, özel Linux çekirdekleri ve GitHub Pages üzerinde çalışan hafif açık kaynak web araçları.">
+  <meta name="author" content="mesflit">
+  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9f7f4" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://mesflit.github.io/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--md-sys-color-surface);
-            color: var(--md-sys-color-on-surface);
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-        }
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mesflit.github.io/">
+  <meta property="og:title" content="mesflit — Developer Portfolio">
+  <meta property="og:description" content="Linux systems, custom kernels, Android game ports, and lightweight serverless web tools.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/84642884?v=4">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="mesflit — Developer Portfolio">
+  <meta name="twitter:description" content="Linux systems, custom kernels, Android game ports, and lightweight serverless web tools.">
 
-        .container {
-            width: 100%;
-            max-width: 750px;
-        }
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 
-        .card {
-            background-color: var(--md-sys-color-card);
-            padding: 2.5rem;
-            border-radius: 1.5rem;
-            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6);
-            border: 1px solid var(--md-sys-color-outline);
-            box-sizing: border-box;
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mesflit_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 
-        .profile-avatar {
-            width: 90px;
-            height: 90px;
-            background: linear-gradient(135deg, #ff5252, #ff1744);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.2rem auto;
-            font-size: 2.5rem;
-            color: #fff;
-            box-shadow: 0 5px 15px rgba(255, 82, 82, 0.4);
-        }
-
-        h1 {
-            margin: 0 0 0.5rem 0;
-            color: #ffffff;
-            font-size: 2rem;
-        }
-
-        .tagline {
-            color: var(--md-sys-color-primary);
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-        }
-
-        p.bio {
-            color: #b0b0b0;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            text-align: left;
-            background-color: #252525;
-            padding: 1.2rem;
-            border-radius: 1rem;
-            border: 1px solid var(--md-sys-color-outline);
-        }
-
-        h3 {
-            color: #ffffff;
-            text-align: left;
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            text-align: left;
-        }
-
-        .project-item {
-            background-color: #252525;
-            padding: 1.2rem;
-            border-radius: 1rem;
-            border: 1px solid var(--md-sys-color-outline);
-            transition: border-color 0.2s, transform 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .project-item:hover {
-            border-color: var(--md-sys-color-primary);
-            transform: translateY(-2px);
-        }
-
-        .project-title {
-            margin: 0 0 0.4rem 0;
-            color: #ffffff;
-            font-size: 1.1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .project-desc {
-            margin: 0 0 1rem 0;
-            color: #b0b0b0;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            flex-grow: 1;
-        }
-
-        .project-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: #79747e;
-        }
-
-        /* Sayfalama (Pagination) Alanı */
-        .pagination {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--md-sys-color-outline);
-        }
-
-        .page-info {
-            font-size: 0.85rem;
-            color: #b0b0b0;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-
-        button, .btn-link {
-            padding: 0.7rem 1.2rem;
-            background-color: transparent;
-            color: var(--md-sys-color-primary);
-            border: 1px solid var(--md-sys-color-outline);
-            border-radius: 100px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: all 0.2s;
-        }
-
-        button:hover:not(:disabled), .btn-link:hover {
-            background-color: rgba(255, 82, 82, 0.1);
-            border-color: var(--md-sys-color-primary);
-        }
-
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            border-color: var(--md-sys-color-outline);
-            color: #79747e;
-        }
-
-        footer {
-            text-align: center;
-            font-size: 0.8rem;
-            color: #79747e;
-            margin-top: 1.5rem;
-        }
-    </style>
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">İçeriğe geç</a>
 
-    <div class="container">
-        <!-- Main Profile Card -->
-        <div class="card">
-            <div class="profile-avatar">
-                <span class="material-icons" style="font-size: 45px;">terminal</span>
-            </div>
-            <h1>mesflit</h1>
-            <div class="tagline">System Developer & Open Source Enthusiast</div>
+  <!-- Sticky Compact Navigation -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="mesflit">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="24" height="24">
+        <span>mesflit</span>
+      </a>
 
-            <!-- About Me -->
-            <h3><span class="material-icons">person</span> About Me</h3>
-            <p class="bio">
-                Hello! I'm mesflit. A software enthusiast focused on Linux ecosystems, serverless secure web architectures, and open-source tools. I love building projects centered around privacy, minimalist design, and end-to-end encryption.
-            </p>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about" data-i18n="navAbout">Hakkımda</a>
+          <a href="#projects" data-i18n="navProjects">Projeler</a>
+          <a href="#contact" data-i18n="navContact">İletişim</a>
+        </nav>
 
-            <!-- Featured Application -->
-            <h3><span class="material-icons">star</span> Featured App</h3>
-            <div class="projects-grid" style="margin-bottom: 1.5rem;">
-                <div class="project-item" style="border-color: var(--md-sys-color-primary); background: rgba(255,82,82,0.03);">
-                    <div class="project-title">
-                        <span>VoidVault</span>
-                        <span style="font-size: 0.75rem; background: rgba(255,82,82,0.15); color: #ff5252; padding: 2px 8px; border-radius: 4px;">Zero-Knowledge</span>
-                    </div>
-                    <p class="project-desc">
-                        Serverless, URL-synced, and recovery-key protected ultra-secure password manager.
-                    </p>
-                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-                        <a href="./voidvault" class="btn-link" style="padding: 0.4rem 0.9rem; font-size: 0.8rem; background-color: var(--md-sys-color-primary); color: #fff; border: none;">
-                            <span class="material-icons" style="font-size: 16px;">lock_open</span> Open App
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dynamic GitHub Repositories (5 per page) -->
-            <h3><span class="material-icons">code</span> GitHub Repositories</h3>
-            <div id="repoList" class="projects-grid">
-                <p style="color: #79747e; text-align: center; grid-column: 1/-1;">Loading repositories...</p>
-            </div>
-
-            <!-- Pagination Controls -->
-            <div class="pagination" id="paginationControls" style="display: none;">
-                <button id="prevBtn" onclick="changePage(-1)">
-                    <span class="material-icons" style="font-size: 16px;">chevron_left</span> Prev
-                </button>
-                <span class="page-info" id="pageInfo">Page 1 of 1</span>
-                <button id="nextBtn" onclick="changePage(1)">
-                    Next <span class="material-icons" style="font-size: 16px;">chevron_right</span>
-                </button>
-            </div>
-
-            <!-- Social Links & Connections -->
-            <h3><span class="material-icons">share</span> Connect</h3>
-            <div class="social-links">
-                <a href="https://github.com/mesflit" target="_blank" class="btn-link">
-                    <span class="material-icons" style="font-size: 18px;">code</span> GitHub
-                </a>
-                <a href="https://youtube.com/@Mesflit" target="_blank" class="btn-link">
-                    <span class="material-icons" style="font-size: 18px;">play_circle</span> YouTube
-                </a>
-            </div>
-        </div>
-
-        <footer>
-            &copy; 2026 mesflit. Built with pure code & GitHub API.
-        </footer>
+        <button id="lang-toggle" class="control-btn mono" type="button" aria-label="Switch to English">EN</button>
+        <button id="theme-toggle" class="control-btn" type="button" aria-label="Temayı değiştir"></button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        let allOriginalRepos = [];
-        let currentPage = 1;
-        const reposPerPage = 5;
+  <main id="main-content" class="wrap">
+    <!-- About & Identity -->
+    <section id="about" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-identity">
+        <div class="avatar-wrap">
+          <img
+            class="avatar-img"
+            src="https://avatars.githubusercontent.com/u/84642884?v=4"
+            alt="mesflit avatar"
+            width="64"
+            height="64"
+            loading="eager"
+            onerror="this.src='./favicon.svg'"
+          >
+        </div>
+        <div class="hero-titles">
+          <div class="hero-name-row">
+            <h1 id="hero-heading">mesflit</h1>
+            <span class="hero-handle">@mesflit</span>
+          </div>
+          <p id="hero-role" class="hero-role">Linux, Sistem &amp; Açık Kaynak Geliştirici</p>
+        </div>
+      </div>
 
-        async function fetchGitHubRepos() {
-            const repoContainer = document.getElementById('repoList');
-            try {
-                let allRepos = [];
-                let page = 1;
-                let fetchMore = true;
+      <p id="hero-bio" class="hero-bio">
+        Merhaba, ben mesflit. Kişiselleştirilebilir Linux sistemleri ve özel çekirdekler, Android oyun portları / tersine mühendislik projeleri ve GitHub Pages üzerinde çalışan hafif, sunucusuz web araçları geliştiriyorum.
+      </p>
 
-                while (fetchMore) {
-                    const response = await fetch(`https://api.github.com/users/mesflit/repos?sort=updated&per_page=100&page=${page}`);
-                    if (!response.ok) throw new Error('Failed to fetch repositories');
-                    
-                    const repos = await response.json();
-                    if (repos.length > 0) {
-                        allRepos = allRepos.concat(repos);
-                        page++;
-                        if (repos.length < 100) fetchMore = false;
-                    } else {
-                        fetchMore = false;
-                    }
-                }
-                
-                // Filter out forks
-                allOriginalRepos = allRepos.filter(repo => !repo.fork);
+      <div class="hero-actions">
+        <div id="hero-links" class="action-links"></div>
+        <div id="hero-stats" class="hero-stats" aria-label="Portfolio summary"></div>
+      </div>
 
-                if (allOriginalRepos.length === 0) {
-                    repoContainer.innerHTML = '<p style="color: #79747e; text-align: center; grid-column: 1/-1;">No repositories found.</p>';
-                    return;
-                }
+      <div id="focus-grid" class="focus-grid" aria-label="Focus areas"></div>
+    </section>
 
-                renderRepos();
+    <!-- Projects Catalog -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <h2 id="projects-heading" data-i18n="projectsHeading">Projeler</h2>
+          <span id="projects-count" class="count-badge"></span>
+        </div>
+        <span id="sync-status" class="sync-status" data-i18n="syncIdle">GitHub ile senkronize</span>
+      </div>
 
-            } catch (error) {
-                repoContainer.innerHTML = '<p style="color: #ff5252; text-align: center; grid-column: 1/-1;">Error loading GitHub repositories.</p>';
-            }
-        }
+      <div class="toolbar">
+        <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Project categories"></div>
 
-        function renderRepos() {
-            const repoContainer = document.getElementById('repoList');
-            const paginationControls = document.getElementById('paginationControls');
-            const pageInfo = document.getElementById('pageInfo');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="project-search"
+            class="search-input"
+            type="search"
+            placeholder="Proje veya dil ara…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
 
-            const totalPages = Math.ceil(allOriginalRepos.length / reposPerPage);
-            if (currentPage < 1) currentPage = 1;
-            if (currentPage > totalPages) currentPage = totalPages;
+      <div id="projects-grid" class="projects-grid"></div>
+    </section>
 
-            const start = (currentPage - 1) * reposPerPage;
-            const end = start + reposPerPage;
-            const currentRepos = allOriginalRepos.slice(start, end);
+    <!-- Compact Footer & Connect -->
+    <footer id="contact" class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <span>&copy; 2026 mesflit · </span>
+          <span data-i18n="footerNote">Saf HTML, CSS ve modüler JS ile oluşturuldu.</span>
+        </div>
+        <div id="footer-links" class="footer-links"></div>
+      </div>
+    </footer>
+  </main>
 
-            repoContainer.innerHTML = '';
-            currentRepos.forEach(repo => {
-                const desc = repo.description ? repo.description : 'No description provided.';
-                const lang = repo.language ? repo.language : 'General';
-                
-                repoContainer.innerHTML += `
-                    <div class="project-item">
-                        <div>
-                            <div class="project-title">
-                               <span>${escapeHtml(repo.name)}</span>
-                               <span style="font-size: 0.75rem; background: rgba(255,255,255,0.08); color: #b0b0b0; padding: 2px 8px; border-radius: 4px;">${escapeHtml(lang)}</span>
-                            </div>
-                            <p class="project-desc">${escapeHtml(desc)}</p>
-                        </div>
-                        <div class="project-meta">
-                            <span>⭐ ${repo.stargazers_count} &nbsp; 🍴 ${repo.forks_count}</span>
-                            <a href="${repo.html_url}" target="_blank" class="btn-link" style="padding: 0.3rem 0.7rem; font-size: 0.75rem;">
-                                <span class="material-icons" style="font-size: 14px;">open_in_new</span> View
-                            </a>
-                        </div>
-                    </div>
-                `;
-            });
-
-            // Update pagination UI
-            if (totalPages > 1) {
-                paginationControls.style.display = 'flex';
-                pageInfo.innerText = `Page ${currentPage} of ${totalPages}`;
-                prevBtn.disabled = currentPage === 1;
-                nextBtn.disabled = currentPage === totalPages;
-            } else {
-                paginationControls.style.display = 'none';
-            }
-        }
-
-        function changePage(direction) {
-            currentPage += direction;
-            renderRepos();
-            // Scroll slightly up to top of list for smooth transition
-            document.getElementById('repoList').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-        }
-
-        window.addEventListener('DOMContentLoaded', fetchGitHubRepos);
-    </script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
