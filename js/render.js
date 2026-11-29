@@ -4,7 +4,6 @@
  */
 
 import { FOCUS_AREAS, LANGUAGE_COLORS, PROFILE } from './data.js';
-import { pickText, t } from './i18n.js';
 
 const ICONS = {
   github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>`,
@@ -30,12 +29,11 @@ export function getThemeIcon(theme) {
 }
 
 export function renderProfile(state) {
-  const { lang, projects } = state;
+  const { projects } = state;
 
-  document.getElementById('hero-role').textContent = pickText(PROFILE.role, lang);
-  document.getElementById('hero-bio').textContent = pickText(PROFILE.bio, lang);
+  document.getElementById('hero-role').textContent = PROFILE.role;
+  document.getElementById('hero-bio').textContent = PROFILE.bio;
 
-  // Action buttons
   const actionsEl = document.getElementById('hero-links');
   actionsEl.innerHTML = PROFILE.links
     .map((link) => {
@@ -45,39 +43,33 @@ export function renderProfile(state) {
     })
     .join('');
 
-  // Compact live metrics
   const liveCount = projects.filter((p) => Boolean(p.website)).length;
   const totalStars = projects.reduce((sum, p) => sum + (p.stars || 0), 0);
-  const sinceText =
-    lang === 'tr'
-      ? `<span><strong>${PROFILE.sinceYear}</strong>${t(lang, 'statSince')}</span>`
-      : `${t(lang, 'statSince')} <strong>${PROFILE.sinceYear}</strong>`;
 
   const statsEl = document.getElementById('hero-stats');
   statsEl.innerHTML = `
-    <span class="hero-stat-item"><strong>${projects.length}</strong> ${escapeHtml(t(lang, 'statProjects'))}</span>
+    <span class="hero-stat-item"><strong>${projects.length}</strong> projects</span>
     <span class="stat-sep" aria-hidden="true">·</span>
-    <span class="hero-stat-item"><strong>${liveCount}</strong> ${escapeHtml(t(lang, 'statLive'))}</span>
+    <span class="hero-stat-item"><strong>${liveCount}</strong> live sites</span>
     <span class="stat-sep" aria-hidden="true">·</span>
-    <span class="hero-stat-item"><strong>${totalStars}</strong> ${escapeHtml(t(lang, 'statStars'))}</span>
+    <span class="hero-stat-item"><strong>${totalStars}</strong> stars</span>
     <span class="stat-sep" aria-hidden="true">·</span>
-    <span class="hero-stat-item">${sinceText}</span>
+    <span class="hero-stat-item">since <strong>${PROFILE.sinceYear}</strong></span>
   `;
 
-  // Focus & Stack compact 3-column strip
   const focusEl = document.getElementById('focus-grid');
   focusEl.innerHTML = FOCUS_AREAS.map(
     (item) => `
       <div class="focus-item">
-        <h3 class="focus-title">${escapeHtml(pickText(item.title, lang))}</h3>
-        <p class="focus-stack">${escapeHtml(pickText(item.stack, lang))}</p>
+        <h3 class="focus-title">${escapeHtml(item.title)}</h3>
+        <p class="focus-stack">${escapeHtml(item.stack)}</p>
       </div>
     `
   ).join('');
 }
 
 export function renderFilters(state) {
-  const { lang, projects, activeFilter } = state;
+  const { projects, activeFilter } = state;
 
   const counts = {
     all: projects.length,
@@ -88,11 +80,11 @@ export function renderFilters(state) {
   };
 
   const tabs = [
-    { id: 'all', label: t(lang, 'filterAll'), count: counts.all },
-    { id: 'live', label: t(lang, 'filterLive'), count: counts.live, isLive: true },
-    { id: 'linux', label: t(lang, 'filterLinux'), count: counts.linux },
-    { id: 'android', label: t(lang, 'filterAndroid'), count: counts.android },
-    { id: 'web', label: t(lang, 'filterWeb'), count: counts.web },
+    { id: 'all', label: 'All', count: counts.all },
+    { id: 'live', label: 'Live Sites', count: counts.live, isLive: true },
+    { id: 'linux', label: 'Linux', count: counts.linux },
+    { id: 'android', label: 'Android & Games', count: counts.android },
+    { id: 'web', label: 'Web', count: counts.web },
   ];
 
   const filterBar = document.getElementById('filter-tabs');
@@ -112,7 +104,7 @@ export function renderFilters(state) {
     .join('');
 }
 
-export function filterProjects(projects, activeFilter, query, lang) {
+export function filterProjects(projects, activeFilter, query) {
   const q = query.trim().toLowerCase();
 
   return projects.filter((project) => {
@@ -127,7 +119,7 @@ export function filterProjects(projects, activeFilter, query, lang) {
       project.name,
       project.id,
       project.language,
-      pickText(project.description, lang),
+      project.description,
       ...(project.tags || []),
     ]
       .join(' ')
@@ -138,39 +130,38 @@ export function filterProjects(projects, activeFilter, query, lang) {
 }
 
 export function renderProjects(state) {
-  const { lang, projects, activeFilter, searchQuery } = state;
-  const filtered = filterProjects(projects, activeFilter, searchQuery, lang);
+  const { projects, activeFilter, searchQuery } = state;
+  const filtered = filterProjects(projects, activeFilter, searchQuery);
 
   document.getElementById('projects-count').textContent = `${filtered.length}/${projects.length}`;
 
   const gridEl = document.getElementById('projects-grid');
 
   if (filtered.length === 0) {
-    gridEl.innerHTML = `<div class="empty-state">${escapeHtml(t(lang, 'emptySearch'))}</div>`;
+    gridEl.innerHTML = '<div class="empty-state">No projects match your filter.</div>';
     return;
   }
 
   gridEl.innerHTML = filtered
     .map((project) => {
       const primaryUrl = project.website || project.repo;
-      const desc = pickText(project.description, lang);
       const langColor = LANGUAGE_COLORS[project.language] || '#8b949e';
 
       const featuredBadge = project.featured
-        ? `<span class="featured-tag">${escapeHtml(t(lang, 'featuredBadge'))}</span>`
+        ? '<span class="featured-tag">Featured</span>'
         : '';
 
       const starHtml =
         project.stars > 0
-          ? `<span class="star-meta" title="${project.stars} ${escapeHtml(t(lang, 'statStars'))}">${ICONS.star}<span>${project.stars}</span></span>`
+          ? `<span class="star-meta" title="${project.stars} stars">${ICONS.star}<span>${project.stars}</span></span>`
           : '';
 
       const liveBtnHtml = project.website
-        ? `<a class="link-chip link-chip-live" href="${escapeHtml(project.website)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(t(lang, 'openLiveTitle'))}"><span>${escapeHtml(t(lang, 'liveSiteBtn'))}</span>${ICONS.arrowUpRight}</a>`
+        ? `<a class="link-chip link-chip-live" href="${escapeHtml(project.website)}" target="_blank" rel="noopener noreferrer" title="Open live website"><span>Live</span>${ICONS.arrowUpRight}</a>`
         : '';
 
       const repoBtnHtml = `
-        <a class="link-chip" href="${escapeHtml(project.repo)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(t(lang, 'openRepoTitle'))}">${ICONS.code}<span>${escapeHtml(t(lang, 'sourceCodeBtn'))}</span></a>
+        <a class="link-chip" href="${escapeHtml(project.repo)}" target="_blank" rel="noopener noreferrer" title="Open GitHub repository">${ICONS.code}<span>GitHub</span></a>
       `;
 
       return `
@@ -182,7 +173,7 @@ export function renderProjects(state) {
                 ${featuredBadge}
               </div>
             </div>
-            <p class="project-desc">${escapeHtml(desc)}</p>
+            <p class="project-desc">${escapeHtml(project.description)}</p>
           </div>
           <div class="project-footer">
             <div class="project-meta">

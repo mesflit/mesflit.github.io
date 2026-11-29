@@ -4,7 +4,6 @@
 
 import { PROJECTS } from './data.js';
 import { syncWithGitHub } from './github.js';
-import { getInitialLang, saveLang, t } from './i18n.js';
 import {
   getThemeIcon,
   renderFilters,
@@ -16,7 +15,6 @@ import {
 const THEME_STORAGE_KEY = 'mesflit_theme';
 
 const state = {
-  lang: getInitialLang(),
   theme: 'dark',
   projects: [...PROJECTS],
   activeFilter: 'all',
@@ -40,70 +38,28 @@ function applyTheme(theme) {
   const btn = document.getElementById('theme-toggle');
   if (btn) {
     btn.innerHTML = getThemeIcon(theme);
-    btn.setAttribute('aria-label', t(state.lang, 'themeToggle'));
-    btn.setAttribute('title', t(state.lang, 'themeToggle'));
   }
-}
-
-function applyStaticTranslations() {
-  const { lang } = state;
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    el.textContent = t(lang, key);
-  });
-
-  const searchInput = document.getElementById('project-search');
-  if (searchInput) {
-    searchInput.placeholder = t(lang, 'searchPlaceholder');
-    searchInput.setAttribute('aria-label', t(lang, 'searchAria'));
-  }
-
-  const langBtn = document.getElementById('lang-toggle');
-  if (langBtn) {
-    langBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
-    langBtn.setAttribute('aria-label', t(lang, 'langToggle'));
-    langBtn.setAttribute('title', t(lang, 'langToggle'));
-  }
-
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.setAttribute('aria-label', t(lang, 'themeToggle'));
-    themeBtn.setAttribute('title', t(lang, 'themeToggle'));
-  }
-
-  updateSyncBadge();
 }
 
 function updateSyncBadge() {
   const syncEl = document.getElementById('sync-status');
   if (!syncEl) return;
-  const key =
+  syncEl.textContent =
     state.syncState === 'live'
-      ? 'syncLive'
+      ? 'Live GitHub data'
       : state.syncState === 'offline'
-        ? 'syncOffline'
-        : 'syncIdle';
-  syncEl.textContent = t(state.lang, key);
+        ? 'Static catalog'
+        : 'Synced with GitHub';
 }
 
 function renderAll() {
-  applyStaticTranslations();
   renderProfile(state);
   renderFilters(state);
   renderProjects(state);
+  updateSyncBadge();
 }
 
 function bindEvents() {
-  // Language switcher
-  document.getElementById('lang-toggle')?.addEventListener('click', () => {
-    state.lang = state.lang === 'tr' ? 'en' : 'tr';
-    saveLang(state.lang);
-    renderAll();
-  });
-
-  // Theme switcher
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const next = state.theme === 'dark' ? 'light' : 'dark';
     try {
@@ -114,7 +70,6 @@ function bindEvents() {
     applyTheme(next);
   });
 
-  // Category filter tabs (event delegation)
   document.getElementById('filter-tabs')?.addEventListener('click', (event) => {
     const btn = event.target.closest('button[data-filter]');
     if (!btn) return;
@@ -123,14 +78,13 @@ function bindEvents() {
     renderProjects(state);
   });
 
-  // Instant project search
   const searchInput = document.getElementById('project-search');
   searchInput?.addEventListener('input', (event) => {
     state.searchQuery = event.target.value;
     renderProjects(state);
   });
 
-  // '/' shortcut focuses search, 'Escape' clears & blurs
+  // '/' focuses search, 'Escape' clears & blurs
   document.addEventListener('keydown', (event) => {
     if (!searchInput) return;
     const tag = document.activeElement?.tagName;
@@ -153,10 +107,7 @@ async function hydrateFromGitHub() {
     const merged = await syncWithGitHub(PROJECTS);
     state.projects = merged;
     state.syncState = 'live';
-    renderProfile(state);
-    renderFilters(state);
-    renderProjects(state);
-    updateSyncBadge();
+    renderAll();
   } catch {
     state.syncState = 'offline';
     updateSyncBadge();

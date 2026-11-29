@@ -1,32 +1,31 @@
 # mesflit.github.io
 
-Minimal, kompakt ve modüler kişisel geliştirici portfolyosu — **https://mesflit.github.io/**
+Compact, modular personal developer portfolio — **https://mesflit.github.io/**
 
-## Mimari
+## Architecture
 
-Derleme (build) adımı gerektirmeyen saf HTML, CSS ve ES Modülleri ile yazılmıştır; GitHub Pages üzerinden doğrudan yayınlanır.
+Zero-build static site built with semantic HTML, vanilla CSS, and ES Modules — deployed directly via GitHub Pages.
 
 ```text
 .
-├── index.html          # Semantik yapı ve SEO meta etiketleri
-├── favicon.svg         # Özel vektör favicon
-├── robots.txt          # Arama motoru yapılandırması
-├── sitemap.xml         # Site haritası
+├── index.html          # Semantic structure and SEO metadata
+├── favicon.svg         # Custom vector monogram favicon
+├── robots.txt          # Search engine crawl rules
+├── sitemap.xml         # Sitemap
 ├── css/
-│   ├── tokens.css      # Renk paleti (koyu/açık tema), tipografi ve boşluk değişkenleri
-│   ├── base.css        # Sıfırlama, tipografi ve erişilebilirlik kuralları
-│   └── components.css  # Header, hakkımda, odak alanları, filtreler ve proje kartları
+│   ├── tokens.css      # Design tokens (dark/light themes, typography, spacing)
+│   ├── base.css        # Reset, typography, layout primitives, accessibility
+│   └── components.css  # Header, hero/about, focus strip, filters, project cards, footer
 └── js/
-    ├── data.js         # Tek doğruluk kaynağı: profil, linkler, odak alanları ve projeler (TR/EN)
-    ├── i18n.js         # Türkçe / İngilizce dil yönetimi
-    ├── github.js       # GitHub API canlı senkronizasyonu (yıldızlar + yeni depolar + canlı site algılama)
-    ├── render.js       # Saf DOM render bileşenleri
-    └── main.js         # Uygulama başlatma, tema, filtre ve arama yönetimi
+    ├── data.js         # Single source of truth: profile, links, focus areas, and projects
+    ├── github.js       # Live GitHub API sync (stars + new repos + live Pages detection)
+    ├── render.js       # Pure DOM rendering components
+    └── main.js         # App bootstrap, theme toggle, filtering, and search
 ```
 
-## Özelleştirme
+## Customization
 
-- **Hakkımda, sosyal linkler ve projeler:** [`js/data.js`](./js/data.js) dosyasını düzenlemeniz yeterlidir.
-- **Canlı site linki ekleme:** Bir projenin `website` alanına URL eklendiğinde kart üzerinde otomatik olarak **Site ↗** butonu ve **Canlı Siteler** filtresi görünür.
-- **Yeni GitHub depoları:** Yeni yayınlanan herkese açık depolar (ve GitHub Pages siteleri) `js/github.js` tarafından otomatik algılanır.
-- **Tema renkleri:** [`css/tokens.css`](./css/tokens.css) dosyasındaki CSS değişkenlerini değiştirebilirsiniz.
+- **Bio, links & projects:** Edit [`js/data.js`](./js/data.js).
+- **Live project websites:** Set a project's `website` URL to automatically display a **Live ↗** button on its card and include it under the **Live Sites** filter.
+- **New GitHub repos:** Newly published public repositories (and their GitHub Pages URLs) are detected automatically by `js/github.js`.
+- **Theme colors:** Adjust the CSS variables in [`css/tokens.css`](./css/tokens.css).

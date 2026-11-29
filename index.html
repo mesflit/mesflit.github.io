@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mesflit — Linux, Sistem &amp; Açık Kaynak Portfolyo</title>
-  <meta name="description" content="mesflit kişisel portfolyo: Mesale OS, Android oyun portları, özel Linux çekirdekleri ve GitHub Pages üzerinde çalışan hafif açık kaynak web araçları.">
+  <title>mesflit — Linux, Systems &amp; Open-Source Developer</title>
+  <meta name="description" content="Personal portfolio of mesflit: Mesale OS, tuned Linux kernels, native Android game ports, and lightweight serverless web tools on GitHub Pages.">
   <meta name="author" content="mesflit">
   <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f9f7f4" media="(prefers-color-scheme: light)">
@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="./css/components.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main-content" data-i18n="skipToContent">İçeriğe geç</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Sticky Compact Navigation -->
   <header class="site-header">
@@ -57,13 +57,12 @@
 
       <div class="header-right">
         <nav class="nav-links" aria-label="Primary">
-          <a href="#about" data-i18n="navAbout">Hakkımda</a>
-          <a href="#projects" data-i18n="navProjects">Projeler</a>
-          <a href="#contact" data-i18n="navContact">İletişim</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </nav>
 
-        <button id="lang-toggle" class="control-btn mono" type="button" aria-label="Switch to English">EN</button>
-        <button id="theme-toggle" class="control-btn" type="button" aria-label="Temayı değiştir"></button>
+        <button id="theme-toggle" class="control-btn" type="button" aria-label="Toggle theme" title="Toggle theme"></button>
       </div>
     </div>
   </header>
@@ -88,12 +87,12 @@
             <h1 id="hero-heading">mesflit</h1>
             <span class="hero-handle">@mesflit</span>
           </div>
-          <p id="hero-role" class="hero-role">Linux, Sistem &amp; Açık Kaynak Geliştirici</p>
+          <p id="hero-role" class="hero-role">Linux, Systems &amp; Open-Source Developer</p>
         </div>
       </div>
 
       <p id="hero-bio" class="hero-bio">
-        Merhaba, ben mesflit. Kişiselleştirilebilir Linux sistemleri ve özel çekirdekler, Android oyun portları / tersine mühendislik projeleri ve GitHub Pages üzerinde çalışan hafif, sunucusuz web araçları geliştiriyorum.
+        Hi, I'm mesflit. I build customizable Linux systems and tuned kernels, native Android game ports and emulators, and lightweight serverless web tools hosted on GitHub Pages.
       </p>
 
       <div class="hero-actions">
@@ -108,10 +107,10 @@
     <section id="projects" aria-labelledby="projects-heading">
       <div class="section-head">
         <div class="section-title-group">
-          <h2 id="projects-heading" data-i18n="projectsHeading">Projeler</h2>
+          <h2 id="projects-heading">Projects</h2>
           <span id="projects-count" class="count-badge"></span>
         </div>
-        <span id="sync-status" class="sync-status" data-i18n="syncIdle">GitHub ile senkronize</span>
+        <span id="sync-status" class="sync-status">Synced with GitHub</span>
       </div>
 
       <div class="toolbar">
@@ -126,7 +125,8 @@
             id="project-search"
             class="search-input"
             type="search"
-            placeholder="Proje veya dil ara…"
+            placeholder="Filter projects or tech…"
+            aria-label="Search projects"
             autocomplete="off"
             spellcheck="false"
           >
@@ -140,10 +140,7 @@
     <!-- Compact Footer & Connect -->
     <footer id="contact" class="site-footer">
       <div class="footer-inner">
-        <div>
-          <span>&copy; 2026 mesflit · </span>
-          <span data-i18n="footerNote">Saf HTML, CSS ve modüler JS ile oluşturuldu.</span>
-        </div>
+        <div>&copy; 2026 mesflit · Built with vanilla HTML, CSS &amp; modular JS.</div>
         <div id="footer-links" class="footer-links"></div>
       </div>
     </footer>

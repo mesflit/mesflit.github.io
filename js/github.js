@@ -66,7 +66,6 @@ export async function syncWithGitHub(curatedProjects) {
   const repoMap = new Map(repos.map((repo) => [repo.name.toLowerCase(), repo]));
   const seen = new Set();
 
-  // 1. Enrich curated projects with live metadata
   const merged = curatedProjects.map((project) => {
     const key = project.id.toLowerCase();
     seen.add(key);
@@ -82,7 +81,6 @@ export async function syncWithGitHub(curatedProjects) {
     };
   });
 
-  // 2. Append any newly published public non-fork repos automatically
   for (const repo of repos) {
     const key = repo.name.toLowerCase();
     if (seen.has(key) || repo.fork || repo.archived || EXCLUDED_REPOS.has(repo.name)) {
@@ -97,10 +95,7 @@ export async function syncWithGitHub(curatedProjects) {
       stars: repo.stargazers_count || 0,
       website: detectLiveUrl(repo),
       repo: repo.html_url,
-      description: {
-        tr: repo.description || 'GitHub üzerinde yayınlanan açık kaynak proje.',
-        en: repo.description || 'Open-source repository published on GitHub.',
-      },
+      description: repo.description || 'Open-source repository published on GitHub.',
       tags: Array.isArray(repo.topics) ? repo.topics : [],
       updatedAt: repo.pushed_at || repo.updated_at || null,
     });
