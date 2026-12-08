@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mesflit.reelix",
+      "sha256_cert_fingerprints": [
+        "CC:9D:55:1B:0B:DE:87:07:5D:48:DF:9C:2E:39:98:BB:9E:06:F7:ED:3F:8B:8B:59:5D:1F:64:A0:16:9D:4B:1C"
+      ]
+    }
+  }
+]
